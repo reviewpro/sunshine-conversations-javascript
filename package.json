@@ -1,9 +1,13 @@
 {
-    "name": "smooch-core",
+    "name": "@reviewpro/smooch-core",
     "version": "8.11.4",
     "description": "Javascript wrapper for Smooch API",
     "homepage": "https://smooch.io",
     "main": "lib/smooch.js",
+    "engines": {
+        "node": ">=14.20.0",
+        "npm": ">=6.14.17"
+    },
     "scripts": {
         "test": "BABEL_ENV=test mocha --compilers js:babel-core/register --require ./test-setup.js ./test/**/*.spec.js",
         "test-ci": "BABEL_ENV=test MOCHA_FILE=$GITHUB_ACTIONS_TEST_REPORTS/test-results.xml mocha --compilers js:babel-core/register -R mocha-junit-reporter --require ./test-setup.js ./test/**/*.spec.js",
@@ -20,7 +24,6 @@
         "url": "https://github.com/zendesk/sunshine-conversations-javascript/tree/v1-master"
     },
     "devDependencies": {
-        "@smooch/eslint-plugin-smooch": "1.0.3",
         "babel": "6.5.2",
         "babel-cli": "6.9.0",
         "babel-core": "6.9.0",
@@ -50,7 +53,7 @@
     },
     "dependencies": {
         "form-data": "0.2.0",
-        "jsonwebtoken": "5.4.1",
+        "jsonwebtoken": "9.0.0",
         "node-fetch": "1.7.2"
     }
 }
