@@ -43,6 +43,10 @@ describe('Conversations API', () => {
                 httpSpy.should.have.been.calledWith('POST', fullUrl, body, authHeaders);
             });
         });
+
+        it('should reject when actionId is missing', () => {
+            return api.postPostback(userId, null).should.be.rejectedWith('Must provide an action id.');
+        });
     });
 
     describe('#sendMessage', () => {

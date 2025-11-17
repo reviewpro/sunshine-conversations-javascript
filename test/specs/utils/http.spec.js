@@ -258,6 +258,38 @@ describe('HTTP', () => {
                 });
             });
         });
+
+        describe('FormData handling', () => {
+            it('should handle FormData correctly', () => {
+                const formData = new FormData();
+                formData.append('file', 'test');
+
+                return http('POST', 'http://test.com', formData).then(() => {
+                    const call = fetchMock.getCall(0);
+                    call.args[1].body.should.equal(formData);
+                    expect(call.args[1].headers['Content-Type']).to.be.undefined;
+                });
+            });
+        });
+
+        describe('fetch errors', () => {
+            it('should handle fetch rejection', () => {
+                fetchMock.rejects(new Error('Network error'));
+                return http('GET', 'http://test.com').should.be.rejectedWith('Network error');
+            });
+        });
+    });
+
+    describe('#stringifyGETParams', () => {
+        it('should handle null values', () => {
+            const result = stringifyGETParams('http://test.com', { key1: 'value1', key2: null, key3: 'value3' });
+            result.should.equal('http://test.com?key1=value1&key3=value3');
+        });
+
+        it('should handle empty data', () => {
+            const result = stringifyGETParams('http://test.com', {});
+            result.should.equal('http://test.com');
+        });
     });
 
 });
