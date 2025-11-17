@@ -1,7 +1,7 @@
 {
     "presets": [
         "stage-2",
-        "es2015-loose"
+        ["es2015", {"loose": true}]
     ],
     "env": {
         "test": {
