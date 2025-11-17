@@ -51,7 +51,7 @@ function generateTestName(method, data, headers, agent) {
 }
 
 describe('HTTP', () => {
-    const sandbox = sinon.sandbox.create();
+    const sandbox = sinon.createSandbox();
     let fetchMock;
 
     beforeEach(() => {

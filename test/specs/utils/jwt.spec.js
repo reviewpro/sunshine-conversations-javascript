@@ -6,7 +6,7 @@ describe('JWT', () => {
     var sandbox;
     var signSpy;
     before(() => {
-        sandbox = sinon.sandbox.create();
+        sandbox = sinon.createSandbox();
         signSpy = sandbox.spy(jsonwebtoken, 'sign');
     });
 
