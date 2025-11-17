@@ -47,7 +47,7 @@
         "prettier": "3.6.2",
         "should": "13.2.3",
         "sinon": "15.0.3",
-        "sinon-chai": "2.11.0",
+        "sinon-chai": "4.0.1",
         "streamifier": "0.1.1",
         "uglifyify": "5.0.2",
         "uglifyjs": "2.4.11"
