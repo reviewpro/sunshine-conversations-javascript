@@ -46,7 +46,7 @@
         "nyc": "17.1.0",
         "prettier": "3.6.2",
         "should": "13.2.3",
-        "sinon": "15.0.3",
+        "sinon": "21.0.0",
         "sinon-chai": "4.0.1",
         "streamifier": "0.1.1",
         "uglifyify": "5.0.2",
