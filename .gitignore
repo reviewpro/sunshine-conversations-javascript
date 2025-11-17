@@ -4,3 +4,5 @@ dist
 amd
 npm-debug.log
 out
+.nyc_output/
+output/
