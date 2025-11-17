@@ -33,7 +33,7 @@
         "babel-preset-es2015": "6.24.1",
         "babel-preset-stage-2": "6.24.1",
         "chai": "4.5.0",
-        "chai-as-promised": "7.0.0",
+        "chai-as-promised": "8.0.2",
         "eslint": "9.39.1",
         "eslint-config-prettier": "10.1.8",
         "eslint-plugin-mocha": "11.2.0",
