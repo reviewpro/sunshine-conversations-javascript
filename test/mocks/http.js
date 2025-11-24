@@ -1,7 +1,7 @@
 import sinon from 'sinon';
 const httpModule = require('../../src/utils/http');
 
-const sandbox = sinon.sandbox.create();
+const sandbox = sinon.createSandbox();
 
 export function mock() {
     return sandbox.stub(httpModule, 'http').resolves();
