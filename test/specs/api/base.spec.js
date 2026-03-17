@@ -42,6 +42,19 @@ describe('Base API', () => {
                 Authorization: 'Bearer stuff'
             });
         });
+
+        it('should include User-Agent header when VERSION is set', () => {
+            const api = new BaseApi({
+                serviceUrl,
+                authHeaders: { Authorization: 'Bearer stuff' },
+                VERSION: '1.2.3'
+            });
+
+            api.getHeaders().should.eql({
+                Authorization: 'Bearer stuff',
+                'User-Agent': 'smooch-core-js/1.2.3'
+            });
+        });
     });
 
     describe('#validateAuthHeaders', () => {
@@ -60,6 +73,17 @@ describe('Base API', () => {
             const api = new BaseApi({
                 serviceUrl,
                 authHeaders: {}
+            });
+
+            api.validateAuthHeaders().catch(() => {
+                done();
+            });
+        });
+
+        it('should return an error if authHeaders are missing', (done) => {
+            const api = new BaseApi({
+                serviceUrl,
+                authHeaders: null
             });
 
             api.validateAuthHeaders().catch(() => {

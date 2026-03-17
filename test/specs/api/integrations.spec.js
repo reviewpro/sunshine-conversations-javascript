@@ -321,6 +321,55 @@ describe('Integrations API', () => {
                 expect(() => api.create(appId, props)).to.throw(Error, `integration has invalid types: ${JSON.stringify(expectedTypes)}`);
             });
         });
+        describe('messagebird', () => {
+            it('should throw if missing required params', () => {
+                expect(() => api.create(appId, { type: 'messagebird' })).to.throw(Error, 'integration has missing required keys: accessKey, originator');
+            });
+
+            it('should call http', () => {
+                const props = { type: 'messagebird', accessKey: 'foo', originator: 'bar' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+        });
+
+        describe('whatsapp', () => {
+            it('should call http without required params', () => {
+                const props = { type: 'whatsapp' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+
+            it('should call http with optional params', () => {
+                const props = { type: 'whatsapp', deploymentId: 'dep1', displayName: 'WA Bot' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+        });
+
+        describe('apple', () => {
+            it('should throw if missing required params', () => {
+                expect(() => api.create(appId, { type: 'apple' })).to.throw(Error, 'integration has missing required keys: businessId, apiSecret, mspId');
+            });
+
+            it('should call http', () => {
+                const props = { type: 'apple', businessId: 'foo', apiSecret: 'bar', mspId: 'baz' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+        });
+
+        it('should throw for unrecognized type', () => {
+            expect(() => api.create(appId, { type: 'unknown' })).to.throw(Error, 'Unrecognized type: unknown');
+        });
     });
 
 
@@ -349,6 +398,28 @@ describe('Integrations API', () => {
                 httpSpy.should.have.been.calledWith('GET', url, {
                     types: 'type1,type2'
                 }, authHeaders);
+            });
+        });
+
+        it('should accept limit and offset', () => {
+            return api.list(appId, undefined, 10, 5).then(() => {
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                httpSpy.should.have.been.calledWith('GET', url, { limit: 10, offset: 5 }, authHeaders);
+            });
+        });
+
+        it('should throw if limit is not a number', () => {
+            expect(() => api.list(appId, undefined, 'bad')).to.throw(Error, 'limit must be a number');
+        });
+
+        it('should throw if offset is not a number', () => {
+            expect(() => api.list(appId, undefined, undefined, 'bad')).to.throw(Error, 'offset must be a number');
+        });
+
+        it('should filter non-string values from types array', () => {
+            return api.list(appId, ['type1', 123, 'type2']).then(() => {
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                httpSpy.should.have.been.calledWith('GET', url, { types: 'type1,type2' }, authHeaders);
             });
         });
     });

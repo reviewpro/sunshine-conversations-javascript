@@ -87,6 +87,18 @@ describe('Smooch', () => {
         }
     });
 
+    it('should throw if keyId provided without scope', () => {
+        expect(() => new Smooch({ keyId: 'kid', secret: 'sec' })).to.throw(Error, 'Invalid auth: missing scope.');
+    });
+
+    it('should throw if keyId provided without secret', () => {
+        expect(() => new Smooch({ keyId: 'kid', scope: 'app' })).to.throw(Error, 'Invalid auth: missing secret.');
+    });
+
+    it('should throw if secret provided without keyId', () => {
+        expect(() => new Smooch({ secret: 'sec', scope: 'app' })).to.throw(Error, 'Invalid auth: missing keyId.');
+    });
+
     describe('generating jwt', () => {
         const keyId = 'keyId';
         const secret = 'secret';
@@ -128,5 +140,14 @@ describe('Smooch', () => {
             serviceUrl: 'https://different.smooch.io'
         });
         smooch.serviceUrl.should.equal('https://different.smooch.io');
+    });
+
+    it('should accept httpAgent option', () => {
+        const httpAgent = { custom: 'agent' };
+        const smooch = new Smooch({
+            jwt: testJwt(),
+            httpAgent
+        });
+        smooch.httpAgent.should.equal(httpAgent);
     });
 });

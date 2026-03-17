@@ -93,6 +93,16 @@ describe('AppUsers API', () => {
                 done();
             });
         });
+
+        it('should throw if userId is missing', (done) => {
+            const jwtApi = new AppUsersApi({
+                serviceUrl,
+                authHeaders
+            });
+            jwtApi.create({ appUser: {} }).catch(() => {
+                done();
+            });
+        });
     });
 
     describe('#getChannels', () => {
@@ -244,6 +254,11 @@ describe('AppUsers API', () => {
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, {}, authHeaders);
             });
         });
+
+        it('should throw if userId is empty', (done) => {
+            const jwtApi = new AppUsersApi({ serviceUrl, authHeaders });
+            jwtApi.deleteMessages('   ').catch(() => done());
+        });
     });
 
     describe('#conversationActivity', () => {
@@ -292,6 +307,11 @@ describe('AppUsers API', () => {
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, {}, authHeaders);
             });
         });
+
+        it('should throw if userId is empty', (done) => {
+            const jwtApi = new AppUsersApi({ serviceUrl, authHeaders });
+            jwtApi.delete('   ').catch(() => done());
+        });
     });
 
     describe('#deleteProfile', () => {
@@ -309,6 +329,11 @@ describe('AppUsers API', () => {
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, {}, authHeaders);
             });
         });
+
+        it('should throw if userId is empty', (done) => {
+            const jwtApi = new AppUsersApi({ serviceUrl, authHeaders });
+            jwtApi.deleteProfile('   ').catch(() => done());
+        });
     });
 
     describe('#getLinkRequests', () => {
@@ -325,6 +350,10 @@ describe('AppUsers API', () => {
 
         it('should throw if no type provided', () => {
             expect(() => api.getLinkRequests(userId)).to.throw(Error);
+        });
+
+        it('should throw if integrationIds is not an array', (done) => {
+            api.getLinkRequests(userId, 'not-an-array').catch(() => done());
         });
     });
 

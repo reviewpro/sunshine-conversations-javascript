@@ -34,6 +34,10 @@ describe('AppUsersStripe API', () => {
         it('should throw if no token provided', () => {
             expect(() => api.updateCustomer(userId)).to.throw(Error, 'incorrect number of parameters');
         });
+
+        it('should reject if token is falsy', (done) => {
+            api.updateCustomer(userId, null).catch(() => done());
+        });
     });
 
     describe('#createTransaction', () => {

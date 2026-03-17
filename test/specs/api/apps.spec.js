@@ -39,6 +39,10 @@ describe('Apps API', () => {
             expect(() => api.create({})).to.throw(Error);
         });
 
+        it('should throw if name is not a string', () => {
+            expect(() => api.create(123)).to.throw(Error, 'Invalid name parameter type, expected string');
+        });
+
         it('should call http', () => {
             return api.create(appName).then(() => {
                 const url = `${serviceUrl}/v1.1/apps`;

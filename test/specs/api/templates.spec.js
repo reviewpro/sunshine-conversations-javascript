@@ -305,4 +305,52 @@ describe('Template API', () => {
     describe('with appId, templateId as args', () => {
         templateApiSuite(false);
     });
+
+    describe('additional create validations', () => {
+        it('should reject if props has no name', () => {
+            return api.create(appId, { message: {} }).catch((e) => {
+                e.message.should.equal(noNameMessage);
+            });
+        });
+
+        it('should reject if props has no message', () => {
+            return api.create(appId, { name: 'test' }).catch((e) => {
+                e.message.should.equal(noMessageMessage);
+            });
+        });
+
+        it('should reject if props is falsy', () => {
+            return api.create(appId, null).catch((e) => {
+                e.message.should.equal(noPropsMessage);
+            });
+        });
+    });
+
+    describe('additional update validations', () => {
+        it('should succeed with only name', () => {
+            return api.update(appId, templateId, { name: 'updated' }).then(() => {
+                const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates/${templateId}`;
+                httpSpy.should.have.been.calledWith('PUT', fullUrl, { name: 'updated' }, authHeaders);
+            });
+        });
+
+        it('should succeed with only message', () => {
+            return api.update(appId, templateId, { message: {} }).then(() => {
+                const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates/${templateId}`;
+                httpSpy.should.have.been.calledWith('PUT', fullUrl, { message: {} }, authHeaders);
+            });
+        });
+
+        it('should reject if props is falsy', () => {
+            return api.update(appId, templateId, null).catch((e) => {
+                e.message.should.equal(noPropsMessage);
+            });
+        });
+
+        it('should reject if neither name nor message provided', () => {
+            return api.update(appId, templateId, { other: 'stuff' }).catch((e) => {
+                e.message.should.equal(noNameOrMessageMessage);
+            });
+        });
+    });
 });
