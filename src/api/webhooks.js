@@ -12,11 +12,6 @@ import smoochMethod from '../utils/smoochMethod';
  * @extends BaseApi
  */
 export class WebhooksApi extends BaseApi {
-    constructor() {
-        super(...arguments);
-        this.allowedAuth = ['jwt'];
-    }
-
     /**
      * Validates the properties sent to the API
      * @memberof WebhooksApi.prototype

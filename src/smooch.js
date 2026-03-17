@@ -2,11 +2,12 @@ import { AppsApi } from './api/apps';
 import { MenuApi } from './api/menu';
 import { StripeApi } from './api/stripe';
 import { AppUsersApi } from './api/appUsers';
-import { DisabledApi } from './api/disabled';
 import { WebhooksApi } from './api/webhooks';
 import { AttachmentsApi } from './api/attachments';
 import { IntegrationsApi } from './api/integrations';
+import { DeploymentsApi } from './api/deployments';
 import { ConversationsApi } from './api/conversations';
+import { NotificationsApi } from './api/notifications';
 import { ServiceAccountsApi } from './api/serviceAccounts';
 
 import { getAuthenticationHeaders } from './utils/auth';
@@ -80,18 +81,14 @@ class Smooch {
         this.webhooks = new WebhooksApi(this);
         this.attachments = new AttachmentsApi(this);
         this.appUsers = new AppUsersApi(this);
+        this.notifications = new NotificationsApi(this);
         this.conversations = new ConversationsApi(this);
         this.stripe = new StripeApi(this);
         this.templates = new TemplatesApi(this);
-
-        if (this.scope === 'account') {
-            this.apps = new AppsApi(this);
-            this.integrations = new IntegrationsApi(this);
-            this.serviceAccounts = new ServiceAccountsApi(this);
-        } else {
-            const disabled = new DisabledApi('This API requires account level scope');
-            this.integrations = this.apps = disabled;
-        }
+        this.integrations = new IntegrationsApi(this);
+        this.apps = new AppsApi(this);
+        this.deployments = new DeploymentsApi(this);
+        this.serviceAccounts = new ServiceAccountsApi(this);
 
         Object.assign(this.utils, {
             jwt

@@ -10,7 +10,7 @@ export function getAuthenticationHeaders(props) {
 
     if (props.jwt) {
         return {
-            'Authorization': 'Bearer ' + props.jwt
+            Authorization: 'Bearer ' + props.jwt
         };
     }
 

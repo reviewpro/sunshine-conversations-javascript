@@ -28,8 +28,6 @@ Object.assign(AppUsersStripeApi.prototype, {
 
             return this.request('POST', url, {
                 token
-            }, {
-                allowedAuth: ['jwt']
             });
         }
     }),

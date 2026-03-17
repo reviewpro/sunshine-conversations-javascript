@@ -1,5 +1,6 @@
 import { BaseApi } from './base';
 import smoochMethod from '../utils/smoochMethod';
+import { getFormData } from '../utils/formData';
 
 /**
  * @constructor
@@ -7,10 +8,6 @@ import smoochMethod from '../utils/smoochMethod';
  * @extends BaseApi
  */
 export class AttachmentsApi extends BaseApi {
-    constructor() {
-        super(...arguments);
-        this.allowedAuth = ['jwt'];
-    }
 }
 
 Object.assign(AttachmentsApi.prototype, {
@@ -26,9 +23,6 @@ Object.assign(AttachmentsApi.prototype, {
         params: ['props', 'source'],
         path: '/attachments',
         func: function create(url, queryParamsOrAccess, source) {
-            const data = new FormData();
-            data.append('source', source);
-
             // back compat, this is the access param
             if (typeof queryParamsOrAccess === 'string') {
                 url += `?access=${queryParamsOrAccess}`;
@@ -49,7 +43,7 @@ Object.assign(AttachmentsApi.prototype, {
                 }
             }
 
-            return this.request('POST', url, data);
+            return this.request('POST', url, getFormData(source));
         }
     }),
 

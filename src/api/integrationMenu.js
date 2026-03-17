@@ -7,11 +7,6 @@ import smoochMethod from '../utils/smoochMethod';
  * @extends BaseApi
  */
 export class IntegrationMenuApi extends BaseApi {
-    constructor() {
-        super(...arguments);
-        this.allowedAuth = ['jwt'];
-    }
-
     validateProps(props) {
         if (!props) {
             throw new Error('Must provide props.');
@@ -32,16 +27,16 @@ Object.assign(IntegrationMenuApi.prototype, {
      * @param  {string} integrationId
      * @return {APIResponse}
      */
-     get: smoochMethod({
-         params: ['integrationId'],
-         path: '/integrations/:integrationId/menu',
-         method: 'GET'
-     }),
+    get: smoochMethod({
+        params: ['integrationId'],
+        path: '/integrations/:integrationId/menu',
+        method: 'GET'
+    }),
 
     /**
-     * Update an integration's menu
+     * Create an integration's menu
      * @memberof IntegrationMenuApi.prototype
-     * @method configure
+     * @method create
      * @param  {object} props
      * @return {APIResponse}
      */
@@ -57,7 +52,7 @@ Object.assign(IntegrationMenuApi.prototype, {
     /**
      * Update an integration's menu
      * @memberof IntegrationMenuApi.prototype
-     * @method configure
+     * @method update
      * @param  {object} props
      * @return {APIResponse}
      */
