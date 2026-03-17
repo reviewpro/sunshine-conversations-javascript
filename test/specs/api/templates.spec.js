@@ -56,7 +56,7 @@ describe('Template API', () => {
             it('should call http', () => {
                 return api.create(...preArgs, data)
                     .then(() => {
-                        const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates`;
+                        const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates`;
                         httpSpy.should.have.been.calledWith('POST', fullUrl, props, authHeaders);
                     });
             });
@@ -125,12 +125,12 @@ describe('Template API', () => {
                         ...data,
                         props: { }
                     }).then(() => {
-                        const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates`;
+                        const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates`;
                         httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                     });
                 } else {
                     return api.list(...preArgs).then(() => {
-                        const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates`;
+                        const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates`;
                         httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                     });
                 }
@@ -138,7 +138,7 @@ describe('Template API', () => {
 
             it('should call http with limit/offset', () => {
                 return api.list(...preArgs, data).then(() => {
-                    const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates?limit=${limit}&offset=${offset}`;
+                    const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates?limit=${limit}&offset=${offset}`;
                     httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                 });
             });
@@ -152,7 +152,7 @@ describe('Template API', () => {
                         offset: undefined
                     }
                 }).then(() => {
-                    const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates?limit=${limit}`;
+                    const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates?limit=${limit}`;
                     httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                 });
             });
@@ -166,7 +166,7 @@ describe('Template API', () => {
                         limit: undefined
                     }
                 }).then(() => {
-                    const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates?offset=${offset}`;
+                    const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates?offset=${offset}`;
                     httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                 });
             });
@@ -179,7 +179,7 @@ describe('Template API', () => {
                         fake: 'stuff'
                     }
                 }).then(() => {
-                    const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates?limit=${limit}&offset=${offset}`;
+                    const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates?limit=${limit}&offset=${offset}`;
                     httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                 });
             });
@@ -202,12 +202,12 @@ describe('Template API', () => {
             it('should call http', () => {
                 if (propsOnly) {
                     return api.get(...preArgs, data).then(() => {
-                        const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates/${templateId}`;
+                        const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates/${templateId}`;
                         httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                     });
                 } else {
                     return api.get(...preArgs).then(() => {
-                        const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates/${templateId}`;
+                        const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates/${templateId}`;
                         httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
                     });
                 }
@@ -237,7 +237,7 @@ describe('Template API', () => {
 
             it('should call http', () => {
                 return api.update(...preArgs, data).then(() => {
-                    const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates/${templateId}`;
+                    const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates/${templateId}`;
                     httpSpy.should.have.been.calledWith('PUT', fullUrl, props, authHeaders);
                 });
             });
@@ -285,12 +285,12 @@ describe('Template API', () => {
             it('should call http', () => {
                 if (propsOnly) {
                     return api.delete(...preArgs, data).then(() => {
-                        const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates/${templateId}`;
+                        const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates/${templateId}`;
                         httpSpy.should.have.been.calledWith('DELETE', fullUrl, undefined, authHeaders);
                     });
                 } else {
                     return api.delete(...preArgs).then(() => {
-                        const fullUrl = `${serviceUrl}/v1/apps/${appId}/templates/${templateId}`;
+                        const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/templates/${templateId}`;
                         httpSpy.should.have.been.calledWith('DELETE', fullUrl, undefined, authHeaders);
                     });
                 }

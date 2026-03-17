@@ -30,7 +30,7 @@ describe('Attachments API', () => {
 
     describe('#create', () => {
         it('should call http given access as arg', () => {
-            const fullUrl = `${serviceUrl}/v1/attachments?access=public`;
+            const fullUrl = `${serviceUrl}/v1.1/attachments?access=public`;
             const source = createReadStream('some source object');
 
             return api.create('public', source).then(() => {
@@ -42,7 +42,7 @@ describe('Attachments API', () => {
         });
 
         it('should call http given query params as arg', () => {
-            const fullUrl = `${serviceUrl}/v1/attachments?access=public&for=message&userId=userId&appUserId=appUserId`;
+            const fullUrl = `${serviceUrl}/v1.1/attachments?access=public&for=message&userId=userId&appUserId=appUserId`;
             const source = createReadStream('some source object');
 
             const params = {
@@ -61,7 +61,7 @@ describe('Attachments API', () => {
         });
 
         it('should call http in object mode', () => {
-            const fullUrl = `${serviceUrl}/v1/attachments?access=public&for=message&userId=userId&appUserId=appUserId`;
+            const fullUrl = `${serviceUrl}/v1.1/attachments?access=public&for=message&userId=userId&appUserId=appUserId`;
             const source = createReadStream('some source object');
 
             const params = {
@@ -85,7 +85,7 @@ describe('Attachments API', () => {
 
     describe('#delete', () => {
         it('should call http', () => {
-            const fullUrl = `${serviceUrl}/v1/attachments/remove`;
+            const fullUrl = `${serviceUrl}/v1.1/attachments/remove`;
             const body = {
                 mediaUrl: 'http://some-url.com/document.pdf'
             };
