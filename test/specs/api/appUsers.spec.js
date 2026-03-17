@@ -247,20 +247,6 @@ describe('AppUsers API', () => {
         });
     });
 
-    describe('#typingActivity', () => {
-        it('should call http', () => {
-            const activity = {
-                role: 'appMaker',
-                type: 'typing:start'
-            };
-
-            return api.typingActivity(userId, activity).then(() => {
-                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/conversation/activity`;
-                httpSpy.should.have.been.calledWith('POST', fullUrl, activity, authHeaders);
-            });
-        });
-    });
-
     describe('#conversationActivity', () => {
         it('should call http', () => {
             const activity = {

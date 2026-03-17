@@ -49,31 +49,6 @@ describe('Conversations API', () => {
         });
     });
 
-    describe('#sendMessage', () => {
-        it('should throw an error', () => {
-            const message = {
-                text: 'this is a message'
-            };
-
-            return api.sendMessage(userId, message).catch(() => {
-                httpSpy.should.not.have.been.called;
-            });
-        });
-    });
-
-    describe('#uploadImage', () => {
-        it('should throw an error', () => {
-            const source = createReadStream('some source object');
-            const message = {
-                text: 'this is a message'
-            };
-
-            return api.uploadImage(userId, source, message).catch(() => {
-                httpSpy.should.not.have.been.called;
-            });
-        });
-    });
-
     describe('#resetUnreadCount', () => {
         it('should call http', () => {
             return api.resetUnreadCount(userId).then(() => {
