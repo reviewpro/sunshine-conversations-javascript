@@ -50,9 +50,10 @@ export class BaseApi {
      * returns {object} - The headers to be sent in HTTP requests
      */
     getHeaders() {
-        return {
-            ...this.authHeaders,
-            'User-Agent': `smooch-core-js/${this.VERSION}`
-        };
+        const headers = {...this.authHeaders};
+        if (this.VERSION) {
+            headers['User-Agent'] = `smooch-core-js/${this.VERSION}`;
+        }
+        return headers;
     }
 }
