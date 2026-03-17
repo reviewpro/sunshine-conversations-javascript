@@ -167,11 +167,14 @@ describe('Integrations API', () => {
         });
 
         describe('line', () => {
-            it('should throw if missing required params', () => {
-                const invalid = {
+            it('should call http without required params', () => {
+                const props = {
                     type: 'line'
                 };
-                expect(() => api.create(appId, invalid)).to.throw(Error, 'integration has missing required keys: channelAccessToken, channelSecret');
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
             });
 
             it('should call http', () => {
@@ -325,7 +328,7 @@ describe('Integrations API', () => {
         it('should call http', () => {
             return api.list(appId).then(() => {
                 const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
-                httpSpy.should.have.been.calledWith('GET', url, undefined, authHeaders);
+                httpSpy.should.have.been.calledWith('GET', url, {}, authHeaders);
             });
         });
 

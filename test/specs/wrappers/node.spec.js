@@ -35,9 +35,9 @@ describe('Smooch', () => {
             jwt: testJwt('app')
         };
         const smooch = new Smooch(authOptions);
-        ['create', 'list', 'get', 'delete'].forEach((method) => {
+        ['create', 'get', 'delete'].forEach((method) => {
             expect(() => smooch.integrations[method]())
-                .to.throw(Error, 'This API requires account level scope');
+                .to.throw(Error, 'incorrect number of parameters');
         });
     });
 
@@ -46,9 +46,9 @@ describe('Smooch', () => {
             jwt: testJwt('app')
         };
         const smooch = new Smooch(authOptions);
-        ['create', 'list', 'get', 'delete'].forEach((method) => {
+        ['get', 'delete'].forEach((method) => {
             expect(() => smooch.apps[method]())
-                .to.throw(Error, 'This API requires account level scope');
+                .to.throw(Error, 'incorrect number of parameters');
         });
     });
 

@@ -75,11 +75,10 @@ describe('AppUsers API', () => {
                 serviceUrl,
                 authHeaders
             });
-            return jwtApi.create(userId, props).then(() => {
+            const appUser = Object.assign({ userId }, props);
+            return jwtApi.create({ appUser }).then(() => {
                 const fullUrl = `${serviceUrl}/v1.1/appusers`;
-                httpSpy.should.have.been.calledWith('POST', fullUrl, Object.assign({
-                    userId: userId
-                }, props), authHeaders);
+                httpSpy.should.have.been.calledWith('POST', fullUrl, appUser, authHeaders);
             });
         });
 
@@ -88,8 +87,8 @@ describe('AppUsers API', () => {
                 serviceUrl,
                 authHeaders
             });
-            jwtApi.create(userId, {
-                signedUpAt: 'not a date'
+            jwtApi.create({
+                appUser: { userId, signedUpAt: 'not a date' }
             }).catch(() => {
                 done();
             });
