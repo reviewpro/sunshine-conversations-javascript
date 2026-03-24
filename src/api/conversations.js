@@ -64,21 +64,5 @@ Object.assign(ConversationsApi.prototype, {
         func: function resetUnreadCount(url) {
             return this.request('POST', url);
         }
-    }),
-
-    /**
-     * @memberof ConversationsApi.prototype
-     * @deprecated Use appUsers.sendMessage() instead.
-     */
-    sendMessage: function sendMessage() {
-        return Promise.reject(new Error('This endpoint is deprecated. Please use appUsers.sendMessage() instead.'));
-    },
-
-    /**
-     * @memberof ConversationsApi.prototype
-     * @deprecated Use appUsers.uploadImage() instead.
-     */
-    uploadImage: function uploadImage() {
-        return Promise.reject(new Error('This endpoint is deprecated. Please use appUsers.uploadImage() instead.'));
-    }
+    })
 });

@@ -270,6 +270,19 @@ describe('HTTP', () => {
                     expect(call.args[1].headers['Content-Type']).to.be.undefined;
                 });
             });
+
+            it('should handle Stream data correctly', () => {
+                const { Readable } = require('stream');
+                const stream = new Readable();
+                stream.push('data');
+                stream.push(null);
+
+                return http('POST', 'http://test.com', stream).then(() => {
+                    const call = fetchMock.getCall(0);
+                    call.args[1].body.should.equal(stream);
+                    expect(call.args[1].headers['Content-Type']).to.be.undefined;
+                });
+            });
         });
 
         describe('fetch errors', () => {

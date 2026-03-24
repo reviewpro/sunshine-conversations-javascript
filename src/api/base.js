@@ -16,6 +16,7 @@ export class BaseApi {
         this.authHeaders = options.authHeaders;
         this.requireAppId = options.scope === 'account';
         this.httpAgent = options.httpAgent;
+        this.VERSION = options.VERSION;
     }
 
     /**
@@ -37,8 +38,8 @@ export class BaseApi {
     }
 
 
-    request(method, url, data, {allowedAuth=this.allowedAuth} = {}) {
-        return this.validateAuthHeaders(allowedAuth)
+    request(method, url, data) {
+        return this.validateAuthHeaders()
             .then(() => {
                 return http(method, url, data, this.getHeaders(), this.httpAgent);
             });
@@ -49,8 +50,10 @@ export class BaseApi {
      * returns {object} - The headers to be sent in HTTP requests
      */
     getHeaders() {
-        return {
-            ...this.authHeaders
-        };
+        const headers = {...this.authHeaders};
+        if (this.VERSION) {
+            headers['User-Agent'] = `smooch-core-js/${this.VERSION}`;
+        }
+        return headers;
     }
 }

@@ -49,7 +49,7 @@ describe('Integrations API', () => {
                     buttonIconUrl: 'https://pbs.twimg.com/media/CtooA-VWIAAViqN.jpg'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -71,7 +71,7 @@ describe('Integrations API', () => {
                     appSecret: 'baz'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -96,7 +96,7 @@ describe('Integrations API', () => {
                     accessTokenSecret: 'schwifty'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -118,7 +118,7 @@ describe('Integrations API', () => {
                     incomingAddress: 'baz'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -140,7 +140,7 @@ describe('Integrations API', () => {
                     phoneNumberSid: 'baz'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -160,18 +160,21 @@ describe('Integrations API', () => {
                     token: 'foo'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
         });
 
         describe('line', () => {
-            it('should throw if missing required params', () => {
-                const invalid = {
+            it('should call http without required params', () => {
+                const props = {
                     type: 'line'
                 };
-                expect(() => api.create(appId, invalid)).to.throw(Error, 'integration has missing required keys: channelAccessToken, channelSecret');
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
             });
 
             it('should call http', () => {
@@ -181,7 +184,7 @@ describe('Integrations API', () => {
                     channelSecret: 'bar'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -201,7 +204,7 @@ describe('Integrations API', () => {
                     token: 'foo'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -222,7 +225,7 @@ describe('Integrations API', () => {
                     appSecret: 'bar'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -235,7 +238,7 @@ describe('Integrations API', () => {
                     encodingAesKey: 'baz'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -257,7 +260,7 @@ describe('Integrations API', () => {
                     senderId: 'woo'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -278,7 +281,7 @@ describe('Integrations API', () => {
                     certificate: 'yay'
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -291,7 +294,7 @@ describe('Integrations API', () => {
                     autoUpdateBadge: true
                 };
                 return api.create(appId, props).then(() => {
-                    const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                     httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
                 });
             });
@@ -318,21 +321,70 @@ describe('Integrations API', () => {
                 expect(() => api.create(appId, props)).to.throw(Error, `integration has invalid types: ${JSON.stringify(expectedTypes)}`);
             });
         });
+        describe('messagebird', () => {
+            it('should throw if missing required params', () => {
+                expect(() => api.create(appId, { type: 'messagebird' })).to.throw(Error, 'integration has missing required keys: accessKey, originator');
+            });
+
+            it('should call http', () => {
+                const props = { type: 'messagebird', accessKey: 'foo', originator: 'bar' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+        });
+
+        describe('whatsapp', () => {
+            it('should call http without required params', () => {
+                const props = { type: 'whatsapp' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+
+            it('should call http with optional params', () => {
+                const props = { type: 'whatsapp', deploymentId: 'dep1', displayName: 'WA Bot' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+        });
+
+        describe('apple', () => {
+            it('should throw if missing required params', () => {
+                expect(() => api.create(appId, { type: 'apple' })).to.throw(Error, 'integration has missing required keys: businessId, apiSecret, mspId');
+            });
+
+            it('should call http', () => {
+                const props = { type: 'apple', businessId: 'foo', apiSecret: 'bar', mspId: 'baz' };
+                return api.create(appId, props).then(() => {
+                    const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                    httpSpy.should.have.been.calledWith('POST', url, props, authHeaders);
+                });
+            });
+        });
+
+        it('should throw for unrecognized type', () => {
+            expect(() => api.create(appId, { type: 'unknown' })).to.throw(Error, 'Unrecognized type: unknown');
+        });
     });
 
 
     describe('#list', () => {
         it('should call http', () => {
             return api.list(appId).then(() => {
-                const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
-                httpSpy.should.have.been.calledWith('GET', url, undefined, authHeaders);
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                httpSpy.should.have.been.calledWith('GET', url, {}, authHeaders);
             });
         });
 
         it('should accept types string', () => {
             const types = 'type1,type2';
             return api.list(appId, types).then(() => {
-                const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                 httpSpy.should.have.been.calledWith('GET', url, {
                     types
                 }, authHeaders);
@@ -342,10 +394,32 @@ describe('Integrations API', () => {
         it('should accept types array', () => {
             const types = ['type1', 'type2'];
             return api.list(appId, types).then(() => {
-                const url = `${serviceUrl}/v1/apps/${appId}/integrations`;
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
                 httpSpy.should.have.been.calledWith('GET', url, {
                     types: 'type1,type2'
                 }, authHeaders);
+            });
+        });
+
+        it('should accept limit and offset', () => {
+            return api.list(appId, undefined, 10, 5).then(() => {
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                httpSpy.should.have.been.calledWith('GET', url, { limit: 10, offset: 5 }, authHeaders);
+            });
+        });
+
+        it('should throw if limit is not a number', () => {
+            expect(() => api.list(appId, undefined, 'bad')).to.throw(Error, 'limit must be a number');
+        });
+
+        it('should throw if offset is not a number', () => {
+            expect(() => api.list(appId, undefined, undefined, 'bad')).to.throw(Error, 'offset must be a number');
+        });
+
+        it('should filter non-string values from types array', () => {
+            return api.list(appId, ['type1', 123, 'type2']).then(() => {
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations`;
+                httpSpy.should.have.been.calledWith('GET', url, { types: 'type1,type2' }, authHeaders);
             });
         });
     });
@@ -354,7 +428,7 @@ describe('Integrations API', () => {
         it('should call http', () => {
             const integrationId = 'integration_123456';
             return api.get(appId, integrationId).then(() => {
-                const url = `${serviceUrl}/v1/apps/${appId}/integrations/${integrationId}`;
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations/${integrationId}`;
                 httpSpy.should.have.been.calledWith('GET', url, undefined, authHeaders);
             });
         });
@@ -368,7 +442,7 @@ describe('Integrations API', () => {
         it('should call http', () => {
             const integrationId = 'integration_123456';
             return api.update(appId, integrationId, {}).then(() => {
-                const url = `${serviceUrl}/v1/apps/${appId}/integrations/${integrationId}`;
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations/${integrationId}`;
                 httpSpy.should.have.been.calledWith('PUT', url, {}, authHeaders);
             });
         });
@@ -382,7 +456,7 @@ describe('Integrations API', () => {
         it('should call http', () => {
             const integrationId = 'integration_123456';
             return api.delete(appId, integrationId).then(() => {
-                const url = `${serviceUrl}/v1/apps/${appId}/integrations/${integrationId}`;
+                const url = `${serviceUrl}/v1.1/apps/${appId}/integrations/${integrationId}`;
                 httpSpy.should.have.been.calledWith('DELETE', url, undefined, authHeaders);
             });
         });

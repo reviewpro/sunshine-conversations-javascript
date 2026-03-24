@@ -154,6 +154,21 @@ describe('Smooch Method', () => {
     let testApi;
     let expected;
 
+    describe('definition guards', () => {
+        it('should throw if params or path are missing', () => {
+            expect(() => smoochMethod({ path: '/foo', method: 'GET' })).to.throw(Error, 'params and path are required');
+            expect(() => smoochMethod({ params: [], method: 'GET' })).to.throw(Error, 'params and path are required');
+        });
+
+        it('should throw if neither method nor func provided', () => {
+            expect(() => smoochMethod({ params: [], path: '/foo' })).to.throw(Error, 'at least one of func or method are required');
+        });
+
+        it('should throw if both method and func provided', () => {
+            expect(() => smoochMethod({ params: [], path: '/foo', method: 'GET', func: function f() {} })).to.throw(Error, 'func and method are mutually exclusive');
+        });
+    });
+
     describe('method requires appId', () => {
         beforeEach(() => {
             testApi = new TestApi({
@@ -161,7 +176,7 @@ describe('Smooch Method', () => {
                 scope: 'account'
             });
             expected = {
-                url: `${serviceUrl}/v1/apps/${appId}/param1/${param1}`,
+                url: `${serviceUrl}/v1.1/apps/${appId}/param1/${param1}`,
                 param1
             };
         });
@@ -196,7 +211,7 @@ describe('Smooch Method', () => {
                 serviceUrl
             });
             expected = {
-                url: `${serviceUrl}/v1/param1/${param1}`,
+                url: `${serviceUrl}/v1.1/param1/${param1}`,
                 param1
             };
         });
@@ -235,7 +250,7 @@ describe('Smooch Method', () => {
                 serviceUrl
             });
             expected = {
-                url: `${serviceUrl}/v1/param1/${param1}/param2/${param2}/param3/${param3}`,
+                url: `${serviceUrl}/v1.1/param1/${param1}/param2/${param2}/param3/${param3}`,
                 param1,
                 param2,
                 param3
@@ -287,7 +302,7 @@ describe('Smooch Method', () => {
             testApi = new TestApi({
                 serviceUrl
             });
-            expected = `${serviceUrl}/v1/foo`;
+            expected = `${serviceUrl}/v1.1/foo`;
         });
 
         it('should accept no params', () => {
@@ -356,7 +371,7 @@ describe('Smooch Method', () => {
                 authHeaders
             });
             httpSpy = httpMock.mock();
-            expectedUrl = `${serviceUrl}/v1/param1/${param1}`;
+            expectedUrl = `${serviceUrl}/v1.1/param1/${param1}`;
             body = {
                 'foo': 'bar'
             };

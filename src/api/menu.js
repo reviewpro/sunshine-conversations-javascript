@@ -7,10 +7,6 @@ import smoochMethod from '../utils/smoochMethod';
  * @extends BaseApi
  */
 export class MenuApi extends BaseApi {
-    constructor() {
-        super(...arguments);
-        this.allowedAuth = ['jwt'];
-    }
 }
 
 Object.assign(MenuApi.prototype, {

@@ -24,7 +24,7 @@ describe('AppUsersStripe API', () => {
     describe('#updateCustomer', () => {
         it('should call http', () => {
             return api.updateCustomer(userId, 'token').then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/stripe/customer`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/stripe/customer`;
                 httpSpy.should.have.been.calledWith('POST', fullUrl, {
                     token: 'token'
                 }, authHeaders);
@@ -34,13 +34,17 @@ describe('AppUsersStripe API', () => {
         it('should throw if no token provided', () => {
             expect(() => api.updateCustomer(userId)).to.throw(Error, 'incorrect number of parameters');
         });
+
+        it('should reject if token is falsy', (done) => {
+            api.updateCustomer(userId, null).catch(() => done());
+        });
     });
 
     describe('#createTransaction', () => {
         describe('with token', () => {
             it('should call http', () => {
                 return api.createTransaction(userId, 'actionId', 'token').then(() => {
-                    const fullUrl = `${serviceUrl}/v1/appusers/${userId}/stripe/transaction`;
+                    const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/stripe/transaction`;
                     httpSpy.should.have.been.calledWith('POST', fullUrl, {
                         actionId: 'actionId',
                         token: 'token'
@@ -58,7 +62,7 @@ describe('AppUsersStripe API', () => {
         describe('without token', () => {
             it('should call http', () => {
                 return api.createTransaction(userId, 'actionId').then(() => {
-                    const fullUrl = `${serviceUrl}/v1/appusers/${userId}/stripe/transaction`;
+                    const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/stripe/transaction`;
                     httpSpy.should.have.been.calledWith('POST', fullUrl, {
                         actionId: 'actionId'
                     }, authHeaders);

@@ -7,11 +7,9 @@ import smoochMethod from '../utils/smoochMethod';
  * @extends BaseApi
  */
 export class ServiceAccountKeysApi extends BaseApi {
-    constructor() {
-        super(...arguments);
-
+    constructor(...args) {
+        super(...args);
         this.requireAppId = false;
-        this.allowedAuth = ['jwt'];
     }
 }
 

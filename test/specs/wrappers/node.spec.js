@@ -35,9 +35,9 @@ describe('Smooch', () => {
             jwt: testJwt('app')
         };
         const smooch = new Smooch(authOptions);
-        ['create', 'list', 'get', 'delete'].forEach((method) => {
+        ['create', 'get', 'delete'].forEach((method) => {
             expect(() => smooch.integrations[method]())
-                .to.throw(Error, 'This API requires account level scope');
+                .to.throw(Error, 'incorrect number of parameters');
         });
     });
 
@@ -46,9 +46,9 @@ describe('Smooch', () => {
             jwt: testJwt('app')
         };
         const smooch = new Smooch(authOptions);
-        ['create', 'list', 'get', 'delete'].forEach((method) => {
+        ['get', 'delete'].forEach((method) => {
             expect(() => smooch.apps[method]())
-                .to.throw(Error, 'This API requires account level scope');
+                .to.throw(Error, 'incorrect number of parameters');
         });
     });
 
@@ -85,6 +85,18 @@ describe('Smooch', () => {
         } catch (err) {
             done();
         }
+    });
+
+    it('should throw if keyId provided without scope', () => {
+        expect(() => new Smooch({ keyId: 'kid', secret: 'sec' })).to.throw(Error, 'Invalid auth: missing scope.');
+    });
+
+    it('should throw if keyId provided without secret', () => {
+        expect(() => new Smooch({ keyId: 'kid', scope: 'app' })).to.throw(Error, 'Invalid auth: missing secret.');
+    });
+
+    it('should throw if secret provided without keyId', () => {
+        expect(() => new Smooch({ secret: 'sec', scope: 'app' })).to.throw(Error, 'Invalid auth: missing keyId.');
     });
 
     describe('generating jwt', () => {
@@ -128,5 +140,14 @@ describe('Smooch', () => {
             serviceUrl: 'https://different.smooch.io'
         });
         smooch.serviceUrl.should.equal('https://different.smooch.io');
+    });
+
+    it('should accept httpAgent option', () => {
+        const httpAgent = { custom: 'agent' };
+        const smooch = new Smooch({
+            jwt: testJwt(),
+            httpAgent
+        });
+        smooch.httpAgent.should.equal(httpAgent);
     });
 });

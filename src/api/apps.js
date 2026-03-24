@@ -8,12 +8,11 @@ import smoochMethod from '../utils/smoochMethod';
  * @extends BaseApi
  */
 export class AppsApi extends BaseApi {
-    constructor() {
-        super(...arguments);
+    constructor(...args) {
+        super(...args);
         this.requireAppId = false;
-        this.allowedAuth = ['jwt'];
 
-        this.keys = new AppKeysApi(...arguments);
+        this.keys = new AppKeysApi(...args);
     }
 }
 
@@ -109,7 +108,7 @@ Object.assign(AppsApi.prototype, {
     /**
      * Update an existing app
      * @memberof AppsApi.prototype
-     * @method put
+     * @method update
      * @param  {string} appId
      * @return {APIResponse}
      */
@@ -130,5 +129,18 @@ Object.assign(AppsApi.prototype, {
         params: ['appId'],
         path: '/apps/:appId',
         method: 'DELETE'
+    }),
+
+    /**
+     * Retrieve the IDs of the three SDK integrations (`android`, `ios`, and `web`) for the specified app
+     * @memberof AppsApi.prototype
+     * @method getSdkIds
+     * @param  {string} appId
+     * @return {APIResponse}
+     */
+    getSdkIds: smoochMethod({
+        params: ['appId'],
+        path: '/apps/:appId/sdks',
+        method: 'GET'
     })
 });

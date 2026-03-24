@@ -23,31 +23,23 @@ Object.assign(AppUsersApi.prototype, {
      * Create
      * @memberof AppUsersApi.prototype
      * @method create
-     * @param  {string} userId
-     * @param  {object=} props
+     * @param {object} appUser
+     * @param {string} appUser.userId
      * @return {APIResponse}
      */
     create: smoochMethod({
-        params: ['userId', 'props'],
-        optional: ['props'],
+        params: ['appUser'],
         path: '/appusers',
-        func: function create(url, userId, props = {}) {
-            if (!userId || !userId.trim()) {
-                return Promise.reject(new Error('Must provide a userId.'));
+        func: function create(url, appUser) {
+            if (!appUser.userId) {
+                return Promise.reject(new Error('Missing required argument: appUser.userId'));
             }
 
-            const payload = Object.assign({
-                userId: userId
-            }, props);
-
-            if (props.signedUpAt && !(props.signedUpAt instanceof Date)) {
+            if (appUser.signedUpAt && !(appUser.signedUpAt instanceof Date)) {
                 return Promise.reject(new Error('signedUpAt must be a date.'));
             }
 
-            // this endpoint only accepts JWT auth with app scope
-            return this.request('POST', url, payload, {
-                allowedAuth: ['jwt']
-            });
+            return this.request('POST', url, appUser);
         }
     }),
 
@@ -69,17 +61,17 @@ Object.assign(AppUsersApi.prototype, {
      * @memberof AppUsersApi.prototype
      * @method update
      * @param  {string} userId - a user id
-     * @param  {object} props  - the props to update
+     * @param  {object} appUser - the appUser props to update
      * @return {APIResponse}
      */
     update: smoochMethod({
-        params: ['userId', 'props'],
+        params: ['userId', 'appUser'],
         path: '/appusers/:userId',
         method: 'PUT'
     }),
 
     /**
-     * Retrieves all of the app user’s channel entity IDs
+     * Retrieves all of the app user's channel entity IDs
      * @memberof AppUsersApi.prototype
      * @method getChannels
      * @param  {string} userId - a user id
@@ -166,11 +158,7 @@ Object.assign(AppUsersApi.prototype, {
                 return Promise.reject(new Error('Parameters "before" and "after" are mutually exclusive. You must provide one or the other.'));
             }
 
-            const q = before ? {
-                before
-            } : after ? {
-                after
-            } : undefined;
+            const q = before ? {before} : after ? {after} : undefined;
             return this.request('GET', url, q);
         }
     }),
@@ -243,26 +231,8 @@ Object.assign(AppUsersApi.prototype, {
                 return Promise.reject(new Error('Must provide a userId.'));
             }
 
-            // this endpoint only accepts JWT auth with app scope
-            return this.request('DELETE', url, {}, {
-                allowedAuth: ['jwt']
-            });
+            return this.request('DELETE', url, {});
         }
-    }),
-
-    /**
-     * Sets or resets the appMaker's typing indicator
-     * @memberof AppUsersApi.prototype
-     * @method typingActivity
-     * @param  {string} userId    - a user id
-     * @param  {object=} activityProps  - properties as defined in https://docs.smooch.io/rest
-     * @return {APIResponse}
-     * @deprecated use conversationActivity instead
-     */
-    typingActivity: smoochMethod({
-        params: ['userId', 'activityProps'],
-        path: '/appusers/:userId/conversation/activity',
-        method: 'POST'
     }),
 
     /**
@@ -294,10 +264,7 @@ Object.assign(AppUsersApi.prototype, {
                 return Promise.reject(new Error('Must provide a userId.'));
             }
 
-            // this endpoint only accepts JWT auth
-            return this.request('DELETE', url, {}, {
-                allowedAuth: ['jwt']
-            });
+            return this.request('DELETE', url, {});
         }
     }),
 
@@ -316,10 +283,7 @@ Object.assign(AppUsersApi.prototype, {
                 return Promise.reject(new Error('Must provide a userId.'));
             }
 
-            // this endpoint only accepts JWT auth
-            return this.request('DELETE', url, {}, {
-                allowedAuth: ['jwt']
-            });
+            return this.request('DELETE', url, {});
         }
     }),
 
@@ -354,5 +318,17 @@ Object.assign(AppUsersApi.prototype, {
         params: ['userId'],
         path: '/appusers/:userId/authcode',
         method: 'GET'
+    }),
+
+    /**
+     * Force the merge of two specific users
+     * @memberof AppUsersApi.prototype
+     * @method mergeUsers
+     * @return {APIResponse}
+     */
+    mergeUsers: smoochMethod({
+        params: ['props'],
+        path: '/appusers/merge',
+        method: 'POST'
     })
 });

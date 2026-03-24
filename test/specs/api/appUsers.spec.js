@@ -39,7 +39,7 @@ describe('AppUsers API', () => {
     describe('#get', () => {
         it('should call http', () => {
             return api.get(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}`;
 
                 httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
             });
@@ -53,7 +53,7 @@ describe('AppUsers API', () => {
             };
 
             return api.update(userId, attributes).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}`;
                 httpSpy.should.have.been.calledWith('PUT', fullUrl, attributes, authHeaders);
             });
         });
@@ -75,11 +75,10 @@ describe('AppUsers API', () => {
                 serviceUrl,
                 authHeaders
             });
-            return jwtApi.create(userId, props).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers`;
-                httpSpy.should.have.been.calledWith('POST', fullUrl, Object.assign({
-                    userId: userId
-                }, props), authHeaders);
+            const appUser = Object.assign({ userId }, props);
+            return jwtApi.create({ appUser }).then(() => {
+                const fullUrl = `${serviceUrl}/v1.1/appusers`;
+                httpSpy.should.have.been.calledWith('POST', fullUrl, appUser, authHeaders);
             });
         });
 
@@ -88,9 +87,19 @@ describe('AppUsers API', () => {
                 serviceUrl,
                 authHeaders
             });
-            jwtApi.create(userId, {
-                signedUpAt: 'not a date'
+            jwtApi.create({
+                appUser: { userId, signedUpAt: 'not a date' }
             }).catch(() => {
+                done();
+            });
+        });
+
+        it('should throw if userId is missing', (done) => {
+            const jwtApi = new AppUsersApi({
+                serviceUrl,
+                authHeaders
+            });
+            jwtApi.create({ appUser: {} }).catch(() => {
                 done();
             });
         });
@@ -99,7 +108,7 @@ describe('AppUsers API', () => {
     describe('#getChannels', () => {
         it('should call http', () => {
             return api.getChannels(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/channels`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/channels`;
 
                 httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
             });
@@ -109,7 +118,7 @@ describe('AppUsers API', () => {
     describe('#getBusinessSystems', () => {
         it('should call http', () => {
             return api.getBusinessSystems(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/businesssystems`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/businesssystems`;
 
                 httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
             });
@@ -123,7 +132,7 @@ describe('AppUsers API', () => {
                 phoneNumber: '15145555555'
             };
             return api.linkChannel(userId, data).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/channels`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/channels`;
                 httpSpy.should.have.been.calledWith('POST', fullUrl, {
                     ...data
                 }, authHeaders);
@@ -140,7 +149,7 @@ describe('AppUsers API', () => {
     describe('#unlinkChannel', () => {
         it('should call http', () => {
             return api.unlinkChannel(userId, 'twilio').then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/channels/twilio`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/channels/twilio`;
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, undefined, authHeaders);
             });
         });
@@ -149,7 +158,7 @@ describe('AppUsers API', () => {
     describe('#pingChannel', () => {
         it('should call http', () => {
             return api.pingChannel(userId, 'twilio').then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/integrations/twilio/ping`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/integrations/twilio/ping`;
                 httpSpy.should.have.been.calledWith('POST', fullUrl, undefined, authHeaders);
             });
         });
@@ -158,7 +167,7 @@ describe('AppUsers API', () => {
     describe('#getMessages', () => {
         it('should call http', () => {
             return api.getMessages(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/messages`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/messages`;
                 httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
             });
         });
@@ -167,7 +176,7 @@ describe('AppUsers API', () => {
             return api.getMessages(userId, {
                 before: 'XYZ'
             }).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/messages`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/messages`;
                 httpSpy.should.have.been.calledWith('GET', fullUrl, {
                     before: 'XYZ'
                 }, authHeaders);
@@ -178,7 +187,7 @@ describe('AppUsers API', () => {
             return api.getMessages(userId, {
                 after: 'XYZ'
             }).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/messages`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/messages`;
                 httpSpy.should.have.been.calledWith('GET', fullUrl, {
                     after: 'XYZ'
                 }, authHeaders);
@@ -202,7 +211,7 @@ describe('AppUsers API', () => {
             };
 
             return api.sendMessage(userId, message).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/messages`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/messages`;
                 httpSpy.should.have.been.calledWith('POST', fullUrl, message, authHeaders);
             });
         });
@@ -224,7 +233,7 @@ describe('AppUsers API', () => {
                 userId,
                 messageId
             }).then(() => {
-                const fullUrl = `${serviceUrl}/v1/apps/${appId}/appusers/${userId}/messages/${messageId}`;
+                const fullUrl = `${serviceUrl}/v1.1/apps/${appId}/appusers/${userId}/messages/${messageId}`;
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, undefined, authHeaders);
             });
         });
@@ -241,23 +250,14 @@ describe('AppUsers API', () => {
                 authHeaders
             });
             return jwtApi.deleteMessages(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/messages`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/messages`;
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, {}, authHeaders);
             });
         });
-    });
 
-    describe('#typingActivity', () => {
-        it('should call http', () => {
-            const activity = {
-                role: 'appMaker',
-                type: 'typing:start'
-            };
-
-            return api.typingActivity(userId, activity).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/conversation/activity`;
-                httpSpy.should.have.been.calledWith('POST', fullUrl, activity, authHeaders);
-            });
+        it('should throw if userId is empty', (done) => {
+            const jwtApi = new AppUsersApi({ serviceUrl, authHeaders });
+            jwtApi.deleteMessages('   ').catch(() => done());
         });
     });
 
@@ -269,7 +269,7 @@ describe('AppUsers API', () => {
             };
 
             return api.conversationActivity(userId, activity).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/conversation/activity`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/conversation/activity`;
                 httpSpy.should.have.been.calledWith('POST', fullUrl, activity, authHeaders);
             });
         });
@@ -277,7 +277,7 @@ describe('AppUsers API', () => {
 
     describe('#uploadImage', () => {
         it('should call http', () => {
-            const fullUrl = `${serviceUrl}/v1/appusers/${userId}/images`;
+            const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/images`;
             const source = createReadStream('some source object');
             const message = {
                 text: 'this is a message'
@@ -303,9 +303,14 @@ describe('AppUsers API', () => {
                 authHeaders
             });
             return jwtApi.delete(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}`;
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, {}, authHeaders);
             });
+        });
+
+        it('should throw if userId is empty', (done) => {
+            const jwtApi = new AppUsersApi({ serviceUrl, authHeaders });
+            jwtApi.delete('   ').catch(() => done());
         });
     });
 
@@ -320,15 +325,20 @@ describe('AppUsers API', () => {
                 authHeaders
             });
             return jwtApi.deleteProfile(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/profile`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/profile`;
                 httpSpy.should.have.been.calledWith('DELETE', fullUrl, {}, authHeaders);
             });
+        });
+
+        it('should throw if userId is empty', (done) => {
+            const jwtApi = new AppUsersApi({ serviceUrl, authHeaders });
+            jwtApi.deleteProfile('   ').catch(() => done());
         });
     });
 
     describe('#getLinkRequests', () => {
         it('should call http', () => {
-            const fullUrl = `${serviceUrl}/v1/appusers/${userId}/linkrequest`;
+            const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/linkrequest`;
 
             const integrationIds = ['5a04b5df045fedda49fa89f1', '5a04b5e0045fedda49fa89f2'];
             return api.getLinkRequests(userId, integrationIds).then(() => {
@@ -341,12 +351,16 @@ describe('AppUsers API', () => {
         it('should throw if no type provided', () => {
             expect(() => api.getLinkRequests(userId)).to.throw(Error);
         });
+
+        it('should throw if integrationIds is not an array', (done) => {
+            api.getLinkRequests(userId, 'not-an-array').catch(() => done());
+        });
     });
 
     describe('#getAuthCode', () => {
         it('should call http', () => {
             return api.getAuthCode(userId).then(() => {
-                const fullUrl = `${serviceUrl}/v1/appusers/${userId}/authcode`;
+                const fullUrl = `${serviceUrl}/v1.1/appusers/${userId}/authcode`;
                 httpSpy.should.have.been.calledWith('GET', fullUrl, undefined, authHeaders);
             });
         });

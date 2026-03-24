@@ -1,5 +1,7 @@
 import { BaseApi } from './base';
 import { IntegrationMenuApi } from './integrationMenu';
+import { IntegrationMessageTemplatesApi } from './integrationMessageTemplates';
+import { IntegrationProfileApi } from './integrationProfile';
 import smoochMethod from '../utils/smoochMethod';
 
 function transformProps(val) {
@@ -18,18 +20,23 @@ function transformProps(val) {
  * @typedef IntegrationProps
  */
 function IntegrationType(required, optional = []) {
-    //convert parameter string values to object
     this.required = required.map(transformProps);
     this.optional = optional.map(transformProps);
 }
 
 IntegrationType.prototype.validate = function(props) {
     const missing = this.required.filter((field) => {
+        if (Array.isArray(field)) {
+            return !field.some((subfield) => props[subfield]);
+        }
         return !props[field.name];
     });
 
     if (missing.length > 0) {
-        const keys = missing.map(function(val) {
+        const keys = missing.map((val) => {
+            if (Array.isArray(val)) {
+                return `(${val.join(' or ')})`;
+            }
             return val.name;
         });
 
@@ -55,20 +62,22 @@ const integrations = {
         name: 'integrationOrder',
         type: 'object'
     }]),
-    messenger: new IntegrationType(['pageAccessToken', 'appId', 'appSecret']),
-    twilio: new IntegrationType(['accountSid', 'authToken', 'phoneNumberSid']),
-    messagebird: new IntegrationType(['accessKey', 'originator']),
-    telegram: new IntegrationType(['token']),
-    line: new IntegrationType(['channelAccessToken', 'channelSecret']),
-    viber: new IntegrationType(['token']),
-    wechat: new IntegrationType(['appId', 'appSecret'], ['encodingAesKey']),
-    twitter: new IntegrationType(['consumerKey', 'consumerSecret', 'accessTokenKey', 'accessTokenSecret'], ['tier', 'envName']),
-    mailgun: new IntegrationType(['apiKey', 'domain', 'incomingAddress']),
+    messenger: new IntegrationType(['pageAccessToken', 'appId', 'appSecret'], ['displayName']),
+    twilio: new IntegrationType(['accountSid', 'authToken', 'phoneNumberSid'], ['displayName']),
+    messagebird: new IntegrationType(['accessKey', 'originator'], ['displayName', 'signingKey']),
+    telegram: new IntegrationType(['token'], ['displayName']),
+    line: new IntegrationType([], ['channelAccessToken', 'channelId', 'channelSecret', 'displayName', 'qrCodeUrl']),
+    viber: new IntegrationType(['token'], ['displayName']),
+    wechat: new IntegrationType(['appId', 'appSecret'], ['displayName', 'encodingAesKey', 'accessTokenUrl']),
+    whatsapp: new IntegrationType([], ['deploymentId', 'baseUrl', 'username', 'password', 'displayName', 'hsmFallbackLanguage']),
+    twitter: new IntegrationType(['consumerKey', 'consumerSecret', 'accessTokenKey', 'accessTokenSecret'], ['displayName', 'tier', 'envName']),
+    mailgun: new IntegrationType(['apiKey', 'domain', 'incomingAddress'], ['displayName', 'hideUnsubscribeLink', 'fromAddress']),
     fcm: new IntegrationType(['serverKey', 'senderId']),
     apn: new IntegrationType(['certificate'], [{
         name: 'autoUpdateBadge',
         type: 'boolean'
-    }, 'password'])
+    }, 'password']),
+    apple: new IntegrationType(['businessId', 'apiSecret', 'mspId'], ['displayName'])
 };
 
 /**
@@ -77,11 +86,13 @@ const integrations = {
  * @extends BaseApi
  */
 export class IntegrationsApi extends BaseApi {
-    constructor() {
-        super(...arguments);
-        this.allowedAuth = ['jwt'];
+    constructor(...args) {
+        super(...args);
+        this.requireAppId = true;
 
-        this.menu = new IntegrationMenuApi(...arguments);
+        this.menu = new IntegrationMenuApi(...args);
+        this.profile = new IntegrationProfileApi(...args);
+        this.messageTemplates = new IntegrationMessageTemplatesApi(...args);
     }
 
     validateProps(props) {
@@ -119,27 +130,39 @@ Object.assign(IntegrationsApi.prototype, {
      * Fetch the integrations currently configured
      * @memberof IntegrationsApi.prototype
      * @method list
-     * @param  {(string|string[])=} type - Filter results to a specific integration type
+     * @param  {(string|string[])=} types - Filter results to specific integration types
+     * @param  {number} limit
+     * @param  {number} offset
      * @return {APIResponse}
      */
     list: smoochMethod({
-        params: ['types'],
-        optional: ['types'],
+        params: ['types', 'limit', 'offset'],
+        optional: ['types', 'limit', 'offset'],
         path: '/integrations',
-        func: function list(url, types) {
+        func: function list(url, types, limit, offset) {
             const query = {};
+
+            if (limit) {
+                if (typeof limit !== 'number') {
+                    throw new Error('limit must be a number');
+                }
+                query.limit = limit;
+            }
+
+            if (offset) {
+                if (typeof offset !== 'number') {
+                    throw new Error('offset must be a number');
+                }
+                query.offset = offset;
+            }
+
             if (typeof types === 'string') {
                 query.types = types;
             } else if (types && types.constructor === Array) {
-                query.types = types.filter((t) => typeof t === 'string')
-                    .join(',') || undefined;
+                query.types = types.filter((t) => typeof t === 'string').join(',') || undefined;
             }
 
-            if (query.types) {
-                return this.request('GET', url, query);
-            } else {
-                return this.request('GET', url);
-            }
+            return this.request('GET', url, query);
         }
     }),
 

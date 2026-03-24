@@ -8,12 +8,11 @@ import smoochMethod from '../utils/smoochMethod';
  * @extends BaseApi
  */
 export class ServiceAccountsApi extends BaseApi {
-    constructor() {
-        super(...arguments);
+    constructor(...args) {
+        super(...args);
         this.requireAppId = false;
-        this.allowedAuth = ['jwt'];
 
-        this.keys = new ServiceAccountKeysApi(...arguments);
+        this.keys = new ServiceAccountKeysApi(...args);
     }
 }
 
@@ -90,7 +89,7 @@ Object.assign(ServiceAccountsApi.prototype, {
     /**
      * Update an existing service account
      * @memberof ServiceAccountsApi.prototype
-     * @method put
+     * @method update
      * @param  {string} serviceAccountId
      * @return {APIResponse}
      */

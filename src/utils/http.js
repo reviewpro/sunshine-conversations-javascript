@@ -1,3 +1,5 @@
+import { Stream } from 'stream';
+
 const fetch = require('node-fetch');
 
 /**
@@ -74,7 +76,7 @@ export function http(method, url, data, headers = {}, agent) {
     }
 
     if (data) {
-        if (data instanceof FormData) {
+        if (data instanceof Stream || data instanceof FormData) {
             fetchOptions.body = data;
             // Remove the Content-Type header, `fetch` will
             // generate one to add the form boundary.
